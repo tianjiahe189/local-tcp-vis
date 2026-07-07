@@ -1,0 +1,659 @@
+# A2D TCP visualizer config.
+# To adjust a dataset, edit camera.cam_to_base.rotation and/or arms[].tcp_local_adapter.rotation,
+# then run: python3 tools/generate_visualization.py
+# Matrices are row-major. Rotations are 3x3. TCP adapters do not include tool-offset translation.
+project: A2D TCP Alignment Visualizer
+fps: 10
+render:
+  first_person_camera_view: true
+  axis_length_scale: 0.13
+  min_axis_length: 0.025
+matrix_convention:
+  cam_to_base: 3x3 rotation mapping camera-frame vectors into dataset base/world frame;
+    generator uses its transpose as base_to_camera.
+  tcp_local_adapter: '3x3 right-multiplied local-axis rotation: R_aligned_base = R_source_base
+    @ tcp_local_adapter.rotation.'
+clips:
+- id: target_a2d_new_tcp
+  title: A2D target reference
+  enabled: true
+  camera_clip: assets/clips/camera_target_a2d_new_tcp.mp4
+  source_pose: data/source_poses/target_a2d_new_tcp_source_pose.npz
+  output_tcp_clip: outputs/tcp3d_target_a2d_new_tcp.mp4
+  source_path: /share_data_lake_new/pretrain-10015/volumes/vol_014jqohy183m.zarr
+  camera_key: rgb_head
+  note: A2D reference; native left/right true TCP matrices.
+  camera:
+    convention: 'visual camera frame: +X right, +Y down, +Z forward'
+    cam_to_base:
+      rotation:
+      - - 0.0
+        - 0.0
+        - 1.0
+      - - -1.0
+        - 0.0
+        - 0.0
+      - - 0.0
+        - -1.0
+        - 0.0
+    note: 'heuristic head/front camera: cam X=-base Y, cam Y=-base Z, cam Z=base X'
+  arms:
+  - key: left
+    name: left
+    target_arm: left
+    color: '#d62728'
+    tcp_local_adapter:
+      rotation:
+      - - 1.0
+        - 0.0
+        - 0.0
+      - - 0.0
+        - 1.0
+        - 0.0
+      - - 0.0
+        - 0.0
+        - 1.0
+  - key: right
+    name: right
+    target_arm: right
+    color: '#1f77b4'
+    tcp_local_adapter:
+      rotation:
+      - - 1.0
+        - 0.0
+        - 0.0
+      - - 0.0
+        - 1.0
+        - 0.0
+      - - 0.0
+        - 0.0
+        - 1.0
+- id: droid
+  title: DROID
+  enabled: true
+  camera_clip: assets/clips/camera_droid.mp4
+  source_pose: data/source_poses/droid_source_pose.npz
+  output_tcp_clip: outputs/tcp3d_droid.mp4
+  source_path: /share_data/xuzhuoran/datasets/Open-x-embodiment/droid_data_lake_15hz/droid__p00/tasks/default/ep000070.zarr
+  camera_key: observation_exterior_image_1_left
+  note: Main camera follows the training config exterior camera; sampled from ep000070
+    frames 29-69 for a clearer real-robot DROID manipulation segment.
+  camera:
+    convention: 'visual camera frame: +X right, +Y down, +Z forward'
+    cam_to_base:
+      rotation:
+      - - 0.0
+        - 0.0
+        - 1.0
+      - - -1.0
+        - 0.0
+        - 0.0
+      - - 0.0
+        - -1.0
+        - 0.0
+    note: 'heuristic external left1/front view: cam X=-base Y, cam Y=-base Z, cam
+      Z=base X'
+  arms:
+  - key: single
+    name: single
+    target_arm: right
+    color: '#1f77b4'
+    tcp_local_adapter:
+      rotation:
+      - - 0.0
+        - 1.0
+        - 0.0
+      - - -1.0
+        - 0.0
+        - 0.0
+      - - 0.0
+        - 0.0
+        - 1.0
+- id: agibot
+  title: AgiBot
+  enabled: true
+  camera_clip: assets/clips/camera_agibot.mp4
+  source_pose: data/source_poses/agibot_source_pose.npz
+  output_tcp_clip: outputs/tcp3d_agibot.mp4
+  source_path: /share_data/xuzhuoran/datasets/AgiBotWorld2026/agibot_data_lake/agibot_task_3400_314096_314575/tasks/default/ep000022.zarr
+  camera_key: observation.images.top_head
+  note: Dual-arm action end pose; top-head camera is used as the main view; sampled
+    from ep000022 frames 305-345 for clearer motion.
+  camera:
+    convention: 'visual camera frame: +X right, +Y down, +Z forward'
+    cam_to_base:
+      rotation:
+      - - 0.0
+        - 0.0
+        - 1.0
+      - - 0.0
+        - 1.0
+        - 0.0
+      - - -1.0
+        - 0.0
+        - 0.0
+    note: 'heuristic top_head oblique view: cam X=-base Z, cam Y=base Y, cam Z=base
+      X'
+  arms:
+  - key: left
+    name: left
+    target_arm: left
+    color: '#d62728'
+    tcp_local_adapter:
+      rotation:
+      - - 0.0
+        - -1.0
+        - 0.0
+      - - 1.0
+        - 0.0
+        - 0.0
+      - - 0.0
+        - 0.0
+        - 1.0
+  - key: right
+    name: right
+    target_arm: right
+    color: '#1f77b4'
+    tcp_local_adapter:
+      rotation:
+      - - 0.0
+        - 1.0
+        - 0.0
+      - - -1.0
+        - 0.0
+        - 0.0
+      - - 0.0
+        - 0.0
+        - 1.0
+- id: gr1
+  title: GR1
+  enabled: true
+  camera_clip: assets/clips/camera_gr1.mp4
+  source_pose: data/source_poses/gr1_source_pose.npz
+  output_tcp_clip: outputs/tcp3d_gr1.mp4
+  source_path: /share_data/xuzhuoran/datasets/PhysicalAI-Robotics-GR00T-Teleop-GR1/gr1_robot_data_lake/gr1_full_p00/tasks/default/ep000000.zarr
+  camera_key: ego_view_freq20
+  note: TCP pose is derived by FK from waist and arm joint states.
+  camera:
+    convention: 'visual camera frame: +X right, +Y down, +Z forward'
+    cam_to_base:
+      rotation:
+      - - 0.0
+        - 0.0
+        - 1.0
+      - - -1.0
+        - 0.0
+        - 0.0
+      - - 0.0
+        - -1.0
+        - 0.0
+    note: 'heuristic ego/head view: cam X=-base Y, cam Y=-base Z, cam Z=base X'
+  arms:
+  - key: left
+    name: left
+    target_arm: left
+    color: '#d62728'
+    tcp_local_adapter:
+      rotation:
+      - - 0.0
+        - -1.0
+        - 0.0
+      - - -1.0
+        - 0.0
+        - 0.0
+      - - 0.0
+        - 0.0
+        - -1.0
+  - key: right
+    name: right
+    target_arm: right
+    color: '#1f77b4'
+    tcp_local_adapter:
+      rotation:
+      - - 0.0
+        - 1.0
+        - 0.0
+      - - 1.0
+        - 0.0
+        - 0.0
+      - - 0.0
+        - 0.0
+        - -1.0
+- id: robomind_franka
+  title: RoboMIND Franka
+  enabled: true
+  camera_clip: assets/clips/camera_robomind_franka.mp4
+  source_pose: data/source_poses/robomind_franka_source_pose.npz
+  output_tcp_clip: outputs/tcp3d_robomind_franka.mp4
+  source_path: /share_data/xuzhuoran/datasets/RoboMIND/robomind_data_lake/benchmark1_0_h5_franka_3rgb_241021_close_trash_bin_1/tasks/241021_close_trash_bin_1/ep000000.zarr
+  camera_key: rgb_camera_top
+  note: Single-arm end-effector xyz+rpy.
+  camera:
+    convention: 'visual camera frame: +X right, +Y down, +Z forward'
+    cam_to_base:
+      rotation:
+      - - 0.0
+        - 1.0
+        - 0.0
+      - - 1.0
+        - 0.0
+        - 0.0
+      - - 0.0
+        - 0.0
+        - -1.0
+    note: 'heuristic top camera: cam X=base Y, cam Y=base X, cam Z=-base Z'
+  arms:
+  - key: single
+    name: single
+    target_arm: left
+    color: '#d62728'
+    tcp_local_adapter:
+      rotation:
+      - - 0.0
+        - 0.0
+        - 1.0
+      - - 1.0
+        - 0.0
+        - 0.0
+      - - 0.0
+        - 1.0
+        - 0.0
+- id: robomind_ur
+  title: RoboMIND UR
+  enabled: true
+  camera_clip: assets/clips/camera_robomind_ur.mp4
+  source_pose: data/source_poses/robomind_ur_source_pose.npz
+  output_tcp_clip: outputs/tcp3d_robomind_ur.mp4
+  source_path: /share_data/xuzhuoran/datasets/RoboMIND/robomind_data_lake/benchmark1_0_h5_ur_1rgb_bread_in_basket_1/tasks/bread_in_basket_1/ep000000.zarr
+  camera_key: rgb_camera_top
+  note: Single-arm end-effector xyz+rpy.
+  camera:
+    convention: 'visual camera frame: +X right, +Y down, +Z forward'
+    cam_to_base:
+      rotation:
+      - - 0.0
+        - 1.0
+        - 0.0
+      - - 1.0
+        - 0.0
+        - 0.0
+      - - 0.0
+        - 0.0
+        - -1.0
+    note: 'heuristic top camera: cam X=base Y, cam Y=base X, cam Z=-base Z'
+  arms:
+  - key: single
+    name: single
+    target_arm: left
+    color: '#d62728'
+    tcp_local_adapter:
+      rotation:
+      - - 0.0
+        - 1.0
+        - 0.0
+      - - 1.0
+        - 0.0
+        - 0.0
+      - - 0.0
+        - 0.0
+        - -1.0
+- id: robomind_agilex
+  title: RoboMIND AgileX
+  enabled: true
+  camera_clip: assets/clips/camera_robomind_agilex.mp4
+  source_pose: data/source_poses/robomind_agilex_source_pose.npz
+  output_tcp_clip: outputs/tcp3d_robomind_agilex.mp4
+  source_path: /share_data/xuzhuoran/datasets/RoboMIND/robomind_data_lake/benchmark1_0_h5_agilex_3rgb_10_packplate/tasks/10_packplate/ep000000.zarr
+  camera_key: rgb_camera_front
+  note: Dual-arm end-effector xyz+rpy+gripper; gripper dim is ignored. AgileX front-camera
+    visualization uses cam X=base Y so the right arm appears on camera-right.
+  camera:
+    convention: 'visual camera frame: +X right, +Y down, +Z forward'
+    cam_to_base:
+      rotation:
+      - - 0.0
+        - 0.0
+        - -1.0
+      - - 1.0
+        - 0.0
+        - 0.0
+      - - 0.0
+        - -1.0
+        - 0.0
+    note: 'heuristic AgileX front camera: cam X=base Y, cam Y=-base Z, cam Z=-base
+      X'
+  arms:
+  - key: left
+    name: left
+    target_arm: left
+    color: '#d62728'
+    tcp_local_adapter:
+      rotation:
+      - - 0.0
+        - 0.0
+        - 1.0
+      - - -1.0
+        - 0.0
+        - 0.0
+      - - 0.0
+        - -1.0
+        - 0.0
+  - key: right
+    name: right
+    target_arm: right
+    color: '#1f77b4'
+    tcp_local_adapter:
+      rotation:
+      - - 0.0
+        - 0.0
+        - 1.0
+      - - 1.0
+        - 0.0
+        - 0.0
+      - - 0.0
+        - 1.0
+        - 0.0
+- id: robomind_dual
+  title: RoboMIND Franka FR3 dual
+  enabled: true
+  camera_clip: assets/clips/camera_robomind_dual.mp4
+  source_pose: data/source_poses/robomind_dual_source_pose.npz
+  output_tcp_clip: outputs/tcp3d_robomind_dual.mp4
+  source_path: /share_data/xuzhuoran/datasets/RoboMIND/robomind_data_lake/benchmark1_1_h5_franka_fr3_dual_both_pour_water/tasks/both_pour_water/ep000000.zarr
+  camera_key: rgb_camera_top
+  note: 12D end-effector field split into left and right xyz+rpy.
+  camera:
+    convention: 'visual camera frame: +X right, +Y down, +Z forward'
+    cam_to_base:
+      rotation:
+      - - 0.0
+        - 1.0
+        - 0.0
+      - - 1.0
+        - 0.0
+        - 0.0
+      - - 0.0
+        - 0.0
+        - -1.0
+    note: 'heuristic top camera: cam X=base Y, cam Y=base X, cam Z=-base Z'
+  arms:
+  - key: left
+    name: left
+    target_arm: left
+    color: '#d62728'
+    tcp_local_adapter:
+      rotation:
+      - - 0.0
+        - 0.0
+        - 1.0
+      - - 1.0
+        - 0.0
+        - 0.0
+      - - 0.0
+        - 1.0
+        - 0.0
+  - key: right
+    name: right
+    target_arm: right
+    color: '#1f77b4'
+    tcp_local_adapter:
+      rotation:
+      - - 0.0
+        - 0.0
+        - 1.0
+      - - -1.0
+        - 0.0
+        - 0.0
+      - - 0.0
+        - -1.0
+        - 0.0
+- id: libero90
+  title: LIBERO-90
+  enabled: true
+  camera_clip: assets/clips/camera_libero90.mp4
+  source_pose: data/source_poses/libero90_source_pose.npz
+  output_tcp_clip: outputs/tcp3d_libero90.mp4
+  source_path: /share_data/xuzhuoran/datasets/LIBERO/libero90_data_lake_20hz/KITCHEN_SCENE10_close_the_top_drawer_of_the_cabinet/tasks/KITCHEN_SCENE10_close_the_top_drawer_of_the_cabinet/vol000000.zarr
+  camera_key: rgb_agentview
+  note: Agentview is rotated 180 degrees to match the training loader setting.
+  camera:
+    convention: 'visual camera frame: +X right, +Y down, +Z forward'
+    cam_to_base:
+      rotation:
+      - - 0.0
+        - 0.0
+        - 1.0
+      - - -1.0
+        - 0.0
+        - 0.0
+      - - 0.0
+        - -1.0
+        - 0.0
+    note: 'heuristic agentview/front view after 180-degree image rotation: cam X=-base
+      Y, cam Y=-base Z, cam Z=base X'
+  arms:
+  - key: single
+    name: single
+    target_arm: left
+    color: '#d62728'
+    tcp_local_adapter:
+      rotation:
+      - - 0.0
+        - 0.0
+        - 1.0
+      - - 1.0
+        - 0.0
+        - 0.0
+      - - 0.0
+        - 1.0
+        - 0.0
+- id: robotwin_aloha_dual
+  title: RoboTwin Aloha/AgileX dual
+  enabled: true
+  camera_clip: assets/clips/camera_robotwin_aloha_dual.mp4
+  source_pose: data/source_poses/robotwin_aloha_dual_source_pose.npz
+  output_tcp_clip: outputs/tcp3d_robotwin_aloha_dual.mp4
+  source_path: /share_data/xuzhuoran/datasets/RoboTwin2.0/robotwin2_data_lake/robotwin_beat_block_hammer_aloha_agilex_clean_50/tasks/beat_block_hammer/ep000000.zarr
+  camera_key: rgb_head_camera
+  note: Dual-arm endpose xyz+quaternion wxyz.
+  camera:
+    convention: 'visual camera frame: +X right, +Y down, +Z forward'
+    cam_to_base:
+      rotation:
+      - - 0.0
+        - 0.0
+        - 1.0
+      - - -1.0
+        - 0.0
+        - 0.0
+      - - 0.0
+        - -1.0
+        - 0.0
+    note: 'heuristic head camera: cam X=-base Y, cam Y=-base Z, cam Z=base X'
+  arms:
+  - key: left
+    name: left
+    target_arm: left
+    color: '#d62728'
+    tcp_local_adapter:
+      rotation:
+      - - -1.0
+        - 0.0
+        - 0.0
+      - - 0.0
+        - 0.0
+        - -1.0
+      - - 0.0
+        - -1.0
+        - 0.0
+  - key: right
+    name: right
+    target_arm: right
+    color: '#1f77b4'
+    tcp_local_adapter:
+      rotation:
+      - - 1.0
+        - 0.0
+        - 0.0
+      - - 0.0
+        - 0.0
+        - -1.0
+      - - 0.0
+        - 1.0
+        - 0.0
+- id: robotwin_arx_single
+  title: RoboTwin ARX single
+  enabled: true
+  camera_clip: assets/clips/camera_robotwin_arx_single.mp4
+  source_pose: data/source_poses/robotwin_arx_single_source_pose.npz
+  output_tcp_clip: outputs/tcp3d_robotwin_arx_single.mp4
+  source_path: /share_data/xuzhuoran/datasets/RoboTwin2.0/robotwin2_data_lake/robotwin_beat_block_hammer_arx_x5_clean_50/tasks/beat_block_hammer/ep000000.zarr
+  camera_key: rgb_head_camera
+  note: Training config uses the right-arm source as a single arm.
+  camera:
+    convention: 'visual camera frame: +X right, +Y down, +Z forward'
+    cam_to_base:
+      rotation:
+      - - 0.0
+        - 0.0
+        - 1.0
+      - - -1.0
+        - 0.0
+        - 0.0
+      - - 0.0
+        - -1.0
+        - 0.0
+    note: 'heuristic head camera: cam X=-base Y, cam Y=-base Z, cam Z=base X'
+  arms:
+  - key: single
+    name: right-source as single
+    target_arm: left
+    color: '#d62728'
+    tcp_local_adapter:
+      rotation:
+      - - -1.0
+        - 0.0
+        - 0.0
+      - - 0.0
+        - 0.0
+        - -1.0
+      - - 0.0
+        - -1.0
+        - 0.0
+- id: robotwin_franka_single
+  title: RoboTwin Franka single
+  enabled: true
+  camera_clip: assets/clips/camera_robotwin_franka_single.mp4
+  source_pose: data/source_poses/robotwin_franka_single_source_pose.npz
+  output_tcp_clip: outputs/tcp3d_robotwin_franka_single.mp4
+  source_path: /share_data/xuzhuoran/datasets/RoboTwin2.0/robotwin2_data_lake/robotwin_beat_block_hammer_franka_clean_50/tasks/beat_block_hammer/ep000000.zarr
+  camera_key: rgb_head_camera
+  note: Training config uses the right-arm source as a single arm.
+  camera:
+    convention: 'visual camera frame: +X right, +Y down, +Z forward'
+    cam_to_base:
+      rotation:
+      - - 0.0
+        - 0.0
+        - 1.0
+      - - -1.0
+        - 0.0
+        - 0.0
+      - - 0.0
+        - -1.0
+        - 0.0
+    note: 'heuristic head camera: cam X=-base Y, cam Y=-base Z, cam Z=base X'
+  arms:
+  - key: single
+    name: right-source as single
+    target_arm: left
+    color: '#d62728'
+    tcp_local_adapter:
+      rotation:
+      - - 0.0
+        - 1.0
+        - 0.0
+      - - 0.0
+        - 0.0
+        - -1.0
+      - - -1.0
+        - 0.0
+        - 0.0
+- id: robotwin_ur5_single
+  title: RoboTwin UR5 single
+  enabled: true
+  camera_clip: assets/clips/camera_robotwin_ur5_single.mp4
+  source_pose: data/source_poses/robotwin_ur5_single_source_pose.npz
+  output_tcp_clip: outputs/tcp3d_robotwin_ur5_single.mp4
+  source_path: /share_data/xuzhuoran/datasets/RoboTwin2.0/robotwin2_data_lake/robotwin_beat_block_hammer_ur5_clean_50/tasks/beat_block_hammer/ep000000.zarr
+  camera_key: rgb_head_camera
+  note: Training config uses the right-arm source as a single arm.
+  camera:
+    convention: 'visual camera frame: +X right, +Y down, +Z forward'
+    cam_to_base:
+      rotation:
+      - - 0.0
+        - 0.0
+        - 1.0
+      - - -1.0
+        - 0.0
+        - 0.0
+      - - 0.0
+        - -1.0
+        - 0.0
+    note: 'heuristic head camera: cam X=-base Y, cam Y=-base Z, cam Z=base X'
+  arms:
+  - key: single
+    name: right-source as single
+    target_arm: left
+    color: '#d62728'
+    tcp_local_adapter:
+      rotation:
+      - - 0.0
+        - 1.0
+        - 0.0
+      - - 0.0
+        - 0.0
+        - -1.0
+      - - -1.0
+        - 0.0
+        - 0.0
+- id: robotwin_piper_single
+  title: RoboTwin Piper single
+  enabled: true
+  camera_clip: assets/clips/camera_robotwin_piper_single.mp4
+  source_pose: data/source_poses/robotwin_piper_single_source_pose.npz
+  output_tcp_clip: outputs/tcp3d_robotwin_piper_single.mp4
+  source_path: /share_data/xuzhuoran/datasets/RoboTwin2.0/robotwin2_data_lake/robotwin_beat_block_hammer_piper_clean_50/tasks/beat_block_hammer/ep000000.zarr
+  camera_key: rgb_head_camera
+  note: Training config uses the right-arm source as a single arm.
+  camera:
+    convention: 'visual camera frame: +X right, +Y down, +Z forward'
+    cam_to_base:
+      rotation:
+      - - 0.0
+        - 0.0
+        - 1.0
+      - - -1.0
+        - 0.0
+        - 0.0
+      - - 0.0
+        - -1.0
+        - 0.0
+    note: 'heuristic head camera: cam X=-base Y, cam Y=-base Z, cam Z=base X'
+  arms:
+  - key: single
+    name: right-source as single
+    target_arm: left
+    color: '#d62728'
+    tcp_local_adapter:
+      rotation:
+      - - -1.0
+        - 0.0
+        - 0.0
+      - - 0.0
+        - 0.0
+        - -1.0
+      - - 0.0
+        - -1.0
+        - 0.0
